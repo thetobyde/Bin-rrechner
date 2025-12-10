@@ -1,0 +1,41 @@
+using System;
+class Program
+{
+    static void Main()
+    {
+        //Dezimalzahl
+        int zahl_dez = 0;
+        //Binärzahl
+        string zahl_bin = "";
+
+        //Temporäre Zwischenspeicher für künftige Rechnungen
+        int temp_zahl;
+        int temp_rest;
+
+        //Eingabe
+        Console.Write("Geben Sie eine Dezimalzahl ein: ");
+        zahl_dez = Convert.ToInt32(Console.ReadLine());
+
+        //Zwischenspeicher wird auf die Dezimalzahl gesetzt, 
+        //damit man nicht mit der eigentlichen eingegebenen Zahl rechnen muss, 
+        //um für die Ausgabe am Ende die eingegebene Dezimalzahl noch zu haben.
+        temp_zahl = zahl_dez;
+
+        //Solange, wie die Zahl über 0 ist ...
+        do
+        {
+            //Rest ausrechnen, kann entweder 0 oder 1 sein
+            temp_rest = temp_zahl % 2;
+            //Rechnung, um bei der nächsten Wiederholung weiterrechnen zu können
+            temp_zahl = temp_zahl / 2;
+
+            //Ergänze den bisherigen Ergebnis-Binärzahl-String mit dem neu ausgerechneten Rest (z.B. '1' + '01001' => '101001')
+            //Setze den neuen Rest an den Anfang, weil sonst Ergebnis falsch herrum
+            zahl_bin = temp_rest + zahl_bin;
+
+        } while (temp_zahl > 0);
+
+        //Ausgabe mit alter Dezimalzahl und berechneter Binär-Zahl-String
+        Console.WriteLine(zahl_dez + " (10) -> " + zahl_bin + " (2)");
+    }
+}
